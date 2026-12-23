@@ -6,11 +6,11 @@ const raiz = en ? '../' : '';
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const toque = matchMedia('(hover:none) and (pointer:coarse)').matches;
 const T = en ? {
-  copiado: 'Email copied', copie: 'Copy the address above', pausar: 'Pause video', tocar: 'Play video',
+  copiado: 'Email copied', copie: 'Copy the address above',
   teclado: 'The match needs a keyboard. Open this page on a computer to play.', volei: 'Volleyball match',
   rack: 'Feeds the network points', ligado: 'Connected to RACK-01',
 } : {
-  copiado: 'E-mail copiado', copie: 'Copie o endereço acima', pausar: 'Pausar vídeo', tocar: 'Tocar vídeo',
+  copiado: 'E-mail copiado', copie: 'Copie o endereço acima',
   teclado: 'A partida usa teclado. Abra no computador para jogar.', volei: 'Partida de vôlei',
   rack: 'Alimenta os pontos de rede', ligado: 'Ligado ao RACK-01',
 };
@@ -34,21 +34,20 @@ const visor = new IntersectionObserver((es) => es.forEach((e) => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('section').forEach((s) => visor.observe(s));
 
-// Vídeos de fundo: tocam só quando aparecem, e a pessoa pode parar.
-let parado = calmo;
-const naTela = new Set();
-const fundos = [$('video-topo'), $('video-volei')];
-const atualiza = () => fundos.forEach((v) => (naTela.has(v) && !parado && v.isConnected ? v.play().catch(() => {}) : v.pause()));
-const rotulo = () => { $('pausa').textContent = parado ? T.tocar : T.pausar; };
-const cena = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? naTela.add(e.target) : naTela.delete(e.target))); atualiza(); });
-fundos.forEach((v) => cena.observe(v));
-$('pausa').hidden = false;
-$('pausa').onclick = () => { parado = !parado; rotulo(); atualiza(); };
-rotulo();
-
 // Filtro de projetos.
 $('filtro').hidden = false;
 escolhe('filtro', (v) => document.querySelectorAll('[data-c]').forEach((c) => { c.hidden = v !== 'todos' && c.dataset.c !== v; }));
+
+// Link para uma linha da lista: mostra e abre a linha.
+const abreLinha = () => {
+  const linha = location.hash && $(location.hash.slice(1));
+  if (linha?.tagName !== 'DETAILS') return;
+  if (linha.hidden) $('filtro').firstElementChild.click();
+  linha.open = true;
+  linha.scrollIntoView();
+};
+document.querySelectorAll('.fatos a[href^="#"]').forEach((a) => a.addEventListener('click', () => setTimeout(abreLinha)));
+abreLinha();
 
 // Vôlei: o jogo só é baixado quando a pessoa clica.
 let nivel = 'facil';
@@ -65,21 +64,6 @@ else {
   $('recomecar').onclick = joga;
   $('tela-cheia').onclick = () => $('quadra').requestFullscreen?.().then(() => $('quadra').firstElementChild.focus()).catch(() => {});
 }
-
-// Baralho da Turma.
-$('abrir-baralho').onclick = () => { $('celular').innerHTML = `<iframe src="${raiz}jogos/baralho-da-turma/index.html" title="Baralho da Turma"></iframe>`; };
-
-// Monster Café: a porta abre, e cada monstro leva ao seu lugar na casa.
-const casa = $('casa'), porta = $('porta'), monstros = $('monstros'), fala = $('fala');
-const vai = (b, suave) => {
-  marca(monstros, b);
-  fala.innerHTML = `<b>${b.dataset.nome}</b>${b.dataset.fala}`;
-  casa.scrollTo({ top: (b.dataset.y / 4120) * casa.scrollHeight, behavior: suave && !calmo ? 'smooth' : 'auto' });
-};
-const abre = () => { porta.classList.add('abre'); porta.tabIndex = -1; porta.setAttribute('aria-hidden', 'true'); };
-porta.hidden = false;
-porta.onclick = () => { abre(); vai(monstros.firstElementChild, true); casa.focus({ preventScroll: true }); };
-monstros.onclick = (e) => { const b = e.target.closest('button'); if (b) { abre(); vai(b, true); } };
 
 // Contato.
 $('copiar').hidden = false;
