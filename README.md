@@ -2,14 +2,16 @@
 
 Site estático em HTML e CSS, sem build ou dependências de aplicação.
 
-- `index.html` e `en/index.html`: página inicial, com abertura em vídeo, projetos, jogos, sobre e contato. Usam `home.css` e `home.js`.
+- `index.html` e `en/index.html`: página inicial, com abertura, projetos, experiência, sobre, jogos e contato. Usam `home.css` e `home.js`.
 - `projectops.html`: estudo do ProjectOps, gestão operacional, Loja 360 e evolução planejada.
 - `inventario-ti.html`: estudo do Inventário TI, com vídeo local preservado.
 - `baralho-da-turma.html` e `monster-cafe.html`: páginas dos jogos, com versões em `en/`. Usam `styles.css` e `jogos.css`.
 - `jogos/volei/`: demonstração jogável do vôlei, feita em Godot. Veja `jogos/volei/LEIA-ME.md`.
-- `jogos/baralho-da-turma/`: o jogo aberto dentro da página inicial.
+- `jogos/baralho-da-turma/`: o jogo, aberto pelo cartão da página inicial.
 - `styles.css`: identidade visual e regras responsivas das páginas de projeto.
 - `assets/faiston-branco.png`: logotipo oficial fornecido, sem alterações. Hoje nenhuma página o usa.
+- `assets/home/abertura.*` e `assets/home/partida.mp4`: vídeos da abertura antiga. Hoje nenhuma página os usa.
+- Ao mudar de emprego, atualize os dois PDFs do currículo e a seção de experiência nas duas línguas.
 
 Ao mudar um arquivo CSS ou JavaScript, troque o `?v=` nas páginas que o usam. Textos da página inicial mudam nas duas línguas.
 
