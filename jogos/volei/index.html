@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Vôlei: demonstração</title>
+<style>
+html,body{margin:0;height:100%;background:#0a0a0f;overflow:hidden;color:#e8e8f0;font:14px 'DM Mono',ui-monospace,monospace}
+canvas{display:block;width:100%;height:100%;outline:0}
+#carga{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;background:#0a0a0f;padding:24px}
+#carga i{display:block;width:min(320px,70vw);height:6px;border-radius:3px;background:#242433;overflow:hidden}
+#carga b{display:block;height:100%;width:0;background:#00e5a0}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="carga"><span id="texto" role="status"></span><i><b id="barra"></b></i></div>
+<script src="engine.js"></script>
+<script>
+// Endereço: index.html#<facil|normal|dificil>,<pt|en>
+const [nivel, lingua] = location.hash.slice(1).split(',');
+const T = lingua === 'en'
+  ? { carga: 'Loading the court…', velho: 'This browser cannot run the match. Try an up-to-date one.', erro: 'The match did not open in this browser: ' }
+  : { carga: 'Carregando a quadra…', velho: 'Este navegador não roda a partida. Tente um navegador atualizado.', erro: 'A partida não abriu neste navegador: ' };
+const pega = (id) => document.getElementById(id);
+const texto = pega('texto'), barra = pega('barra');
+texto.textContent = T.carga;
+
+// motor.bin e jogo.bin são o .wasm e o .pck do Godot comprimidos com gzip.
+const TOTAL = 27831120;
+let baixado = 0;
+const original = window.fetch.bind(window);
+const abre = async (arquivo, tipo) => {
+  const resposta = await original(arquivo);
+  if (!resposta.ok) throw new Error(`${arquivo} ${resposta.status}`);
+  const conta = new TransformStream({
+    transform(parte, saida) {
+      baixado += parte.length;
+      const p = Math.min(100, Math.round((baixado / TOTAL) * 100));
+      barra.style.width = `${p}%`;
+      texto.textContent = `${T.carga} ${p}%`;
+      saida.enqueue(parte);
+    },
+  });
+  const corpo = resposta.body.pipeThrough(conta).pipeThrough(new DecompressionStream('gzip'));
+  return new Response(corpo, { headers: { 'Content-Type': tipo } });
+};
+window.fetch = (pedido, opcoes) => {
+  const url = String(pedido.url || pedido);
+  if (url.endsWith('.wasm')) return abre('motor.bin', 'application/wasm');
+  if (url.endsWith('.pck')) return abre('jogo.bin', 'application/octet-stream');
+  return original(pedido, opcoes);
+};
+
+const canvas = pega('canvas');
+addEventListener('pointerdown', () => canvas.focus());
+addEventListener('keydown', (e) => {
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+});
+
+if (!window.WebGL2RenderingContext || !window.DecompressionStream) {
+  texto.textContent = T.velho;
+} else {
+  new Engine({
+    args: ['--', ['facil', 'normal', 'dificil'].includes(nivel) ? nivel : 'facil'],
+    canvasResizePolicy: 2,
+    executable: 'index',
+    mainPack: 'index.pck',
+    focusCanvas: true,
+    gdextensionLibs: [],
+    fileSizes: { 'index.pck': 18837164, 'index.wasm': 39514754 },
+  }).startGame({ canvas }).then(() => {
+    pega('carga').remove();
+    canvas.focus();
+  }).catch((erro) => {
+    texto.textContent = T.erro + ((erro && erro.message) || erro);
+  });
+}
+</script>
+</body>
+</html>

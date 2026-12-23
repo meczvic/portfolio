@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monster Café — a café that only appears to those who need it</title>
+<meta name="description" content="A game about running a monster café, with a story in seven chapters. A playable browser prototype, with a new version planned for Roblox.">
+<link rel="alternate" hreflang="pt-BR" href="../monster-cafe.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css?v=20261028-2">
+<link rel="stylesheet" href="../jogos.css?v=20261223-1">
+</head>
+<body class="jogo jogo-cafe">
+<nav><a class="logo" href="index.html">Monster Café</a><ul class="navlinks"><li><a href="index.html">Portfolio</a></li><li class="so-largo"><a href="#game">The game</a></li><li class="so-largo"><a href="#monsters">Monsters</a></li><li class="so-largo"><a href="#inside">Under the hood</a></li><li class="lang-switch"><a href="../monster-cafe.html" lang="pt-BR">PT</a> <a class="active" href="monster-cafe.html" aria-current="page">EN</a></li></ul></nav>
+<main>
+<section class="container product-hero"><div><div class="eyebrow">Story and management game · Prototype</div><h1>The door only appears to those who <span>need a place to be.</span></h1><p>Rain outside, warm light inside. In Monster Café you serve, cook and expand the house while getting to know the monsters who work there. Little by little, you find out who writes the letters that turn up around the café.</p><div class="actions"><a class="btn primary" href="#game">See the game</a><a class="btn outline" href="#monsters">Meet the monsters</a></div></div>
+<div><figure class="tela"><img src="../assets/monster-cafe/capa-cartao.webp" alt="Three Monster Café screens: Boo the ghost, the dining room with customers, and the kitchen" width="1200" height="900"></figure><p class="nota">The game is in Portuguese.</p><div class="product-proof"><div class="proof"><strong>7</strong><span>chapters</span></div><div class="proof"><strong>6</strong><span>monsters</span></div><div class="proof"><strong>12</strong><span>customers</span></div><div class="proof"><strong>24</strong><span>recipes</span></div></div></div></section>
+<section id="game" class="container section"><div class="section-head"><h2>The game</h2><div class="line"></div></div><div class="telas" tabindex="0" role="region" aria-label="Game screens">
+<figure><img src="../assets/monster-cafe/1-porta.webp" alt="Title screen, with the café’s red door in the rain" width="780" height="1688" loading="lazy"><figcaption>A door that wasn’t there before.</figcaption></figure>
+<figure><img src="../assets/monster-cafe/2-boo.webp" alt="Boo the ghost introduces himself in the dining room" width="780" height="1688" loading="lazy"><figcaption>Boo welcomes you, and apologizes.</figcaption></figure>
+<figure><img src="../assets/monster-cafe/3-cozinha.webp" alt="Grimm in the kitchen and Boro in the bakery" width="780" height="1688" loading="lazy"><figcaption>Every room has an owner.</figcaption></figure>
+<figure><img src="../assets/monster-cafe/4-salao.webp" alt="Customers waiting in the dining room and Luna at the counter" width="780" height="1688" loading="lazy"><figcaption>Customers say what they want, though not always clearly.</figcaption></figure>
+<figure><img src="../assets/monster-cafe/5-expedicao.webp" alt="Screen for choosing the expedition location" width="780" height="1688" loading="lazy"><figcaption>The monsters head out to gather ingredients.</figcaption></figure>
+</div></section>
+<section id="house" class="container section"><div class="casa-inteira"><div><h2>The whole house</h2><p>From roof to basement, the house is shown in cross-section, like a dollhouse, and grows with the story.</p></div><div class="moldura" tabindex="0" role="region" aria-label="Cross-section of the house. Scroll to see every floor."><img src="../assets/monster-cafe/casa-inteira.webp" alt="Cross-section of the house, with roof, attic, kitchen, bakery, dining room, counter, street and basement" width="780" height="4120" loading="lazy"></div></div></section>
+<section id="monsters" class="container section"><div class="section-head"><h2>Who works here</h2><div class="line"></div></div><ul class="elenco">
+<li><img src="../assets/monster-cafe/boo.webp" alt="" width="225" height="304" loading="lazy"><div><h3>Boo</h3><small>the ghost</small><p>Shy. Apologizes for everything.</p></div></li>
+<li><img src="../assets/monster-cafe/luna.webp" alt="" width="243" height="549" loading="lazy"><div><h3>Luna</h3><small>the barista</small><p>Talks fast and gets excited mid-sentence.</p></div></li>
+<li><img src="../assets/monster-cafe/boro.webp" alt="" width="479" height="769" loading="lazy"><div><h3>Boro</h3><small>the baker</small><p>Says little and offers food.</p></div></li>
+<li><img src="../assets/monster-cafe/grimm.webp" alt="" width="217" height="653" loading="lazy"><div><h3>Grimm</h3><small>the chef</small><p>Brief and exact.</p></div></li>
+<li><img src="../assets/monster-cafe/mochi.webp" alt="" width="260" height="325" loading="lazy"><div><h3>Mochi</h3><small>the slime</small><p>Only asks questions.</p></div></li>
+<li><img src="../assets/monster-cafe/miso.webp" alt="" width="174" height="194" loading="lazy"><div><h3>Miso</h3><small>the three-eyed cat</small><p>Rarely speaks and is almost always right.</p></div></li>
+</ul></section>
+<section class="container section"><div class="section-head"><h2>Design decisions</h2><div class="line"></div></div><div class="cards"><article class="card"><h3>Each monster can only be in one place</h3><p>Sending one on an expedition leaves a station empty. That choice drives the game.</p></article><article class="card"><h3>No punishment for being away</h3><p>Leaving for days ruins nothing. There are no ads or paid random draws either.</p></article><article class="card"><h3>Humor comes from character</h3><p>Each one speaks and reacts in their own way.</p></article></div></section>
+<section id="inside" class="container section"><div class="section-head"><h2>Under the hood</h2><div class="line"></div></div><div class="stack"><span>JavaScript</span><span>HTML and CSS</span><span>Web Audio</span><span>PWA</span><span>Node.js (tests)</span></div><div class="security-grid"><article class="security-card"><h3>Plain JavaScript</h3><p>No libraries in the final game, which fits in a single file.</p></article><article class="security-card"><h3>Rules, numbers and screens kept apart</h3><p>A simulator plays through entire days to measure pacing.</p></article><article class="security-card"><h3>Protected progress</h3><p>If the save file is damaged, the game goes back to the previous copy.</p></article><article class="security-card"><h3>Sound without files</h3><p>Music, effects and voices generated with Web Audio.</p></article></div></section>
+<section class="container section"><div class="section-head"><h2>Status</h2><div class="line"></div></div><div class="security-grid"><article class="security-card roadmap-now"><span class="feature-status available">Done</span><h3>Browser prototype</h3><p>Playable, with the complete story. It is archived and was never released.</p></article><article class="security-card roadmap-next"><span class="feature-status validation">Now</span><h3>Planning the Roblox version</h3><p>A street of cafés and monsters disguised as people.</p></article></div>
+<div class="actions" style="margin:40px 0"><a class="btn outline" href="index.html">Back to portfolio</a></div>
+<p class="credito">Main characters and some of the customers: AI-generated images, directed by Victor. Scenery, objects and code made with support from Claude.</p></section>
+</main>
+<footer><span>© 2026 Victor Hugo Ferreira Dantas</span><span>Monster Café</span></footer>
+</body>
+</html>
